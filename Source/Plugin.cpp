@@ -196,7 +196,7 @@ private:
             if (std::unique_ptr<AudioFormatReader> reader { formats.createReaderFor (file) })
             {
                 // höchstens 10 Minuten, Stereo reicht
-                const auto length = (int) jmin<int64> (reader->lengthInSamples, (int64) (reader->sampleRate * 600.0));
+                const auto length = (int) std::min<int64> (reader->lengthInSamples, (int64) (reader->sampleRate * 600.0));
                 AudioBuffer<float> audio (jlimit (1, 2, (int) reader->numChannels), jmax (1, length));
                 reader->read (&audio, 0, length, 0, true, audio.getNumChannels() > 1);
                 ok = StabilizerDsp::analyseReference (audio, reader->sampleRate, curve);
